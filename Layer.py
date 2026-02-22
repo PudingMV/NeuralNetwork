@@ -37,11 +37,13 @@ class Layer:
     return self.activations
 
   def ActivationFunction(self, weightedInput):
-    return 1 / (1 + math.exp(-weightedInput))
+    #return 1 / (1 + math.exp(-weightedInput))
+    return max(0, weightedInput)
 
   def ActivationDerivative(self, weightedInput):
-    activation = self.ActivationFunction(weightedInput)
-    return activation * (1 - activation)
+    #activation = self.ActivationFunction(weightedInput)
+    #return activation * (1 - activation)
+    return 1 if weightedInput > 0 else 0
 
   def NodeCost(self, outputActivation, expectedOutput):
     error = outputActivation - expectedOutput
@@ -54,7 +56,7 @@ class Layer:
     for nodeIn in range (self.numNodesIn):
       for nodeOut in range (self.numNodesOut):
         randomValue = random.uniform(-1, 1)
-        self.weights[nodeIn][nodeOut] = randomValue / math.sqrt(self.numNodesIn)
+        self.weights[nodeIn][nodeOut] = random.gauss(0, math.sqrt(2/self.numNodesIn))
 
     for nodeOut in range (self.numNodesOut):
       self.biases[nodeOut] = random.uniform(-0.1, 0.1)

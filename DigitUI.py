@@ -8,7 +8,7 @@ with open("trainedNetwork.pkl", "rb") as f:
 
 
 CANVAS_SIZE = 280
-BRUSH_SIZE = 6
+BRUSH_SIZE = 4
 
 
 class DigitUI:

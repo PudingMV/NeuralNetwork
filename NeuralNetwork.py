@@ -1,4 +1,6 @@
 import numpy as np
+import math
+import random
 from Layer import Layer
 
 class NeuralNetwork:
@@ -9,8 +11,10 @@ class NeuralNetwork:
       self.layers.append(Layer(layerSizes[i], layerSizes[i+1]))
 
   def CalculateOutputs(self, inputs):
-    for layer in self.layers :
+    for i, layer in enumerate(self.layers):
       inputs = layer.CalculateOutputs(inputs)
+      if i == len(self.layers) - 1:
+        inputs = self.softMax(inputs)
     return inputs
 
   def Classify(self, inputs):
@@ -80,3 +84,9 @@ class NeuralNetwork:
         val *= hiddenLayer.ActivationDerivative(hiddenLayer.weightedInputs[i])
         nodeValues.append(val)
       hiddenLayer.UpdateGradients(nodeValues)
+
+  def softMax(self, values):
+    maxVal = max(values)
+    exps = [math.exp(v - maxVal) for v in values]
+    sumExp = sum(exps)
+    return [e / sumExp for e in exps]

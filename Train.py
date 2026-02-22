@@ -21,7 +21,7 @@ print("Preparing DataPoint...")
 trainingData = [DataPoint(iTrain[i], lTrain[i]) for i in range(len(iTrain))]
 testData = [DataPoint(iTest[i], lTest[i]) for i in range(len(iTest))]
 
-network = NeuralNetwork([784, 256, 10])
+network = NeuralNetwork([784, 256, 128, 10])
 
 epochs = 15
 batchSize = 100
@@ -41,10 +41,10 @@ for epoch in range(epochs):
 
     augmentedBatch = []
     for dP in batch:
-      #if random.random() < 0.5:
-      #augmentedInputs = augmentImage(dP.inputs)
-      #else:
-      augmentedInputs = dP.inputs
+      if random.random() < 0.5:
+        augmentedInputs = augmentImage(dP.inputs)
+      else:
+        augmentedInputs = dP.inputs
       augmentedBatch.append(DataPoint(augmentedInputs, dP. expectedOutputs.index(1.0)))
 
     network.Learn(augmentedBatch, learningRate)
