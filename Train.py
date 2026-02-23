@@ -21,16 +21,20 @@ print("Preparing DataPoint...")
 trainingData = [DataPoint(iTrain[i], lTrain[i]) for i in range(len(iTrain))]
 testData = [DataPoint(iTest[i], lTest[i]) for i in range(len(iTest))]
 
-network = NeuralNetwork([784, 256, 128, 10])
+network = NeuralNetwork([784, 256, 256, 10])
 
 epochs = 15
 batchSize = 100
 initialLearningRate = 0.1
-decay = 0.9
+#decayedLearningRate = 0.05
+#decay = 0.9
 
 for epoch in range(epochs):
   #learningRate = initialLearningRate * (decay ** epoch)
   learningRate = initialLearningRate
+
+  """if epochs > 10:
+    learningRate = decayedLearningRate"""
 
   print(f"\nEpoch {epoch + 1}/{epochs}")
 
