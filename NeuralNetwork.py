@@ -67,7 +67,7 @@ class NeuralNetwork:
         outputLayer.activations[i] - dataPoint.expectedOutputs[i])
       """nodeValues.append(
         outputLayer.ActivationDerivative(outputLayer.weightedInputs[i]) * 
-        outputLayer.NodeCostDerivative(outputLayer.activations[i], dataPoint.expectedOutputs[i])
+        outputLayer.NodeCostDerivative(outputLayer.activations[i], dataPoint.expectedOutputs[i]) #for Sigmoid
       )"""
 
     outputLayer.UpdateGradients(nodeValues)

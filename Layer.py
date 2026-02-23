@@ -36,13 +36,14 @@ class Layer:
 
     return self.activations
 
+  #ReLu activation
   def ActivationFunction(self, weightedInput):
-    #return 1 / (1 + math.exp(-weightedInput))
+    #return 1 / (1 + math.exp(-weightedInput))  #Sigmoid Activation
     return max(0, weightedInput)
 
   def ActivationDerivative(self, weightedInput):
     #activation = self.ActivationFunction(weightedInput)
-    #return activation * (1 - activation)
+    #return activation * (1 - activation) #Sigmoid Derivative
     return 1 if weightedInput > 0 else 0
 
   def NodeCost(self, outputActivation, expectedOutput):
@@ -70,29 +71,6 @@ class Layer:
     for nodeOut in range(self.numNodesOut):
       self.biases[nodeOut] -= ((self.costGradientB[nodeOut] / batchSize) * learnRate)
       self.costGradientB[nodeOut] = 0.0
-
-  """def CalculateOutputLayerNodeValues(self, expectedOutputs):
-    nodeValues = [len(expectedOutputs)]
-    for i in range(len(nodeValues)):
-      costDerivative = NodeCostDerivative(self.activations[i], expectedOutputs[i])
-      activateDerivative = ActivationDerivative(self.weightedInputs[i])
-      nodeValues[i] = activationDerivative * costDerivative
-
-    return nodeValues
-
-  def CalculateHiddenLayerNodeValues(self, oldLayer, oldNodeValues):
-    newNodeValues = [self.numNodesOut]
-
-    for newNodeIndex in range(len(newNodeValues)):
-      newNodeValue = 0
-      for oldNodeIndex in range(len(oldNodeValues)):
-        weightedInputDerivative = oldLayer.weights[newNodeIndex, oldNodeIndex]
-        newNodeValue += weightedInputDerivative * oldNodeValues[oldNodeIndex]
-
-      newNodeValue *= ActivationDerivative(self.weightedInputs[newNodeIndex])
-      newNodeValues[newNodeIndex] = newNodeValue
-
-    return newNodeValues"""
 
   def UpdateGradients(self, nodeValues):
     for nodeOut in range(self.numNodesOut):
